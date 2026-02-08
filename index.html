@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For the One I Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    background: #8b0000;
+    font-family: 'Comic Sans MS', 'Segoe UI', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #7a0000;
+  }
+
+  .container {
+    width: 360px;
+    background: #fdf6f0;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.4);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .title {
+    color: white;
+    position: absolute;
+    top: -80px;
+    width: 100%;
+    font-weight: bold;
+  }
+
+  .slide {
+    display: none;
+    animation: fade .6s ease;
+  }
+
+  .slide.active {
+    display: block;
+  }
+
+  h1, h2 {
+    margin: 10px 0;
+  }
+
+  .date {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .cute {
+    font-size: 60px;
+    animation: bounce 1s infinite alternate;
+  }
+
+  .btns {
+    margin-top: 16px;
+  }
+
+  button {
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 6px;
+  }
+
+  #yes {
+    background: #d10000;
+    color: white;
+  }
+
+  #no {
+    background: #aaa;
+    color: white;
+    position: absolute;
+  }
+
+  @keyframes fade {
+    from {opacity:0; transform:scale(.95)}
+    to {opacity:1; transform:scale(1)}
+  }
+
+  @keyframes bounce {
+    from {transform: translateY(0)}
+    to {transform: translateY(-10px)}
+  }
+</style>
+</head>
+
+<body>
+
+<div class="title">
+  For the one who deserves more than just <br> ‘Happy Valentine’s Day’
+</div>
+
+<div class="container">
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <h2>💌 A Special Message</h2>
+    <p>Just for you…</p>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <h2>Why you click NO? 😭</h2>
+    <div class="cute">🐶</div>
+    <p><b>CLICK YES</b></p>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <div class="date">14.02.2026</div>
+    <h1>Will you be my <span style="color:#d10000">Date?</span></h1>
+    <p>For today’s special</p>
+
+    <div class="btns">
+      <button id="yes">YES ❤️</button>
+      <button id="no">NO 🙄</button>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <h1>Yippieee!! 🎉</h1>
+    <div class="cute">🐰</div>
+    <p>YIPPIEEE YIPPIEEE</p>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide">
+    <div class="date">14.02.2026</div>
+    <h1>Dress Code is</h1>
+    <h1 style="color:#d10000;font-size:48px;">RED ❤️</h1>
+    <p>SEE YOU!!! 💋🍾🎂</p>
+  </div>
+
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function showSlide(i) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[i].classList.add('active');
+  }
+
+  // Auto play till proposal slide
+  const interval = setInterval(() => {
+    if (current < 2) {
+      current++;
+      showSlide(current);
+    }
+  }, 2500);
+
+  // NO button runs away
+  const noBtn = document.getElementById('no');
+  if (noBtn) {
+    noBtn.addEventListener('mouseenter', () => {
+      noBtn.style.left = Math.random() * 200 + 'px';
+      noBtn.style.top = Math.random() * 200 + 'px';
+    });
+  }
+
+  // YES button
+  const yesBtn = document.getElementById('yes');
+  if (yesBtn) {
+    yesBtn.addEventListener('click', () => {
+      clearInterval(interval);
+      current = 3;
+      showSlide(current);
+
+      setTimeout(() => {
+        current = 4;
+        showSlide(current);
+      }, 2500);
+    });
+  }
+</script>
+
+</body>
+</html>
